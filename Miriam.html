@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Miriam: Un Cielo de Secretos</title>
+    <!-- Incluye Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Importa las tipografías poéticas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;700&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configuración de fuentes personalizadas */
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-display {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Cursor de pluma personalizado */
+        /* SVG de pluma (blanca) codificado para URL */
+        html {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76z'%3E%3C/path%3E%3Cline x1='16' y1='8' x2='2' y2='22'%3E%3C/line%3E%3Cline x1='17.5' y1='15' x2='9' y2='15'%3E%3C/line%3E%3C/svg%3E") 0 0, auto;
+        }
+
+        a, button, .like-btn {
+            /* Cursor de pluma (versión "pointer") */
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='white' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76z'%3E%3C/path%3E%3Cline x1='16' y1='8' x2='2' y2='22'%3E%3C/line%3E%3Cline x1='17.5' y1='15' x2='9' y2='15'%3E%3C/line%3E%3C/svg%3E") 0 0, pointer;
+        }
+
+        /* Contenedor del cielo (fondo y estrellas) */
+        #sky-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #000010, #0a0a2a 70%);
+            overflow: hidden;
+            z-index: -2;
+        }
+
+        /* Simulación de estrellas con box-shadow */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            animation: animStar 50s linear infinite;
+        }
+        .stars-2 { animation-duration: 100s; }
+        .stars-3 { animation-duration: 150s; }
+
+        @keyframes animStar {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-2000px); }
+        }
+
+        /* Efecto de Aurora Boreal */
+        #aurora-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora-layer {
+            position: absolute;
+            width: 150%;
+            height: 100%;
+            opacity: 0.15;
+            background: radial-gradient(ellipse at 50% -50%, rgba(50, 150, 255, 0.5), transparent 70%);
+            animation: auroraAnim 20s infinite ease-in-out;
+        }
+
+        .aurora-layer-2 {
+            animation-delay: 5s;
+            animation-duration: 25s;
+            background: radial-gradient(ellipse at 50% -50%, rgba(100, 200, 200, 0.4), transparent 70%);
+        }
+
+        .aurora-layer-3 {
+            animation-delay: 10s;
+            animation-duration: 30s;
+            background: radial-gradient(ellipse at 50% -50%, rgba(150, 100, 220, 0.3), transparent 70%);
+        }
+
+        @keyframes auroraAnim {
+            0% { transform: translateX(-20%) scale(1); opacity: 0.15; }
+            50% { transform: translateX(20%) scale(1.2); opacity: 0.3; }
+            100% { transform: translateX(-20%) scale(1); opacity: 0.15; }
+        }
+
+        /* Estilo de "vidrio" para las tarjetas de contenido */
+        .content-card {
+            background-color: rgba(10, 10, 30, 0.5); /* Fondo oscuro semitransparente */
+            backdrop-filter: blur(10px); /* Efecto de desenfoque */
+            border: 1px solid rgba(176, 196, 255, 0.2); /* Borde sutil azulado */
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        /* Botón de "Like" (Corazón) */
+        .like-btn svg {
+            transition: all 0.3s ease;
+            fill: none;
+            stroke: #cbd5e1; /* Color de borde (gris-azulado) */
+        }
+        .like-btn.liked svg {
+            fill: #f472b6; /* Color de relleno (rosa) */
+            stroke: #f472b6;
+            transform: scale(1.1);
+        }
+
+        /* Transiciones de pestañas */
+        .tab-content {
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .tab-content.hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            position: absolute; /* Evita que ocupe espacio cuando está oculto */
+        }
+    </style>
+</head>
+<body class="text-gray-200 antialiased min-h-screen relative">
+
+    <!-- Contenedor del Cielo (Fondo, Estrellas, Auroras) -->
+    <div id="sky-container">
+        <!-- Se crearán estrellas con JS -->
+    </div>
+    <div id="aurora-container">
+        <div class="aurora-layer"></div>
+        <div class="aurora-layer aurora-layer-2"></div>
+        <div class="aurora-layer aurora-layer-3"></div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="relative min-h-screen flex flex-col items-center justify-start p-4 md:p-8 z-10">
+
+        <header class="text-center my-12 md:my-20">
+            <h1 class="font-display text-6xl md:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-violet-400 to-pink-300">
+                Para Miriam
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-200 font-light mt-4">
+                Un firmamento de palabras
+            </p>
+        </header>
+
+        <!-- Navegación de pestañas -->
+        <nav class="flex flex-wrap justify-center gap-4 md:gap-8 mb-10" id="tab-nav">
+            <button data-tab="cartas" class="tab-link font-display text-2xl text-blue-200 hover:text-white transition duration-300 border-b-2 border-transparent hover:border-blue-300 active-tab">Cartas</button>
+            <button data-tab="poesia" class="tab-link font-display text-2xl text-blue-200 hover:text-white transition duration-300 border-b-2 border-transparent hover:border-blue-300">Poesía</button>
+            <button data-tab="enlaces" class="tab-link font-display text-2xl text-blue-200 hover:text-white transition duration-300 border-b-2 border-transparent hover:border-blue-300">Enlaces</button>
+            <button data-tab="secretos" class="tab-link font-display text-2xl text-blue-200 hover:text-white transition duration-300 border-b-2 border-transparent hover:border-blue-300">Secretos</button>
+        </nav>
+
+        <!-- Contenedor de Contenido Principal -->
+        <main class="w-full max-w-4xl mx-auto relative">
+
+            <!-- Sección: Cartas -->
+            <section id="cartas" class="tab-content w-full">
+                <div class="grid gap-8">
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Carta I: La Estrella que Guía</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <!-- Icono de corazón (simulando carta) -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <div class="text-gray-300 space-y-4 leading-relaxed" style="white-space: pre-wrap;">Miriam,
+
+En el vasto silencio de la noche, mientras el mundo duerme, a menudo levanto la mirada y busco la estrella más brillante. Y en ese instante, no veo un astro lejano, sino el reflejo de tus ojos.
+
+Cada destello es un recuerdo, cada parpadeo una sonrisa tuya que guardo en la memoria. Eres esa luz constante en mi cielo personal, la que me orienta cuando me siento perdido entre las sombras. Esta web es solo un pequeño intento de construir un universo que esté a la altura del que tú has creado en mí.
+
+Con cariño,
+O.</div>
+                    </article>
+
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Carta II: Constelaciones</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <p class="text-gray-300 leading-relaxed">Dicen que las antiguas civilizaciones dibujaban historias en las estrellas, uniendo puntos de luz para encontrar sentido. Contigo, siento que cada momento que compartimos es una estrella nueva en nuestro propio firmamento. Juntos, estamos dibujando una constelación que nadie más puede ver, una historia escrita en un lenguaje de luz y tiempo que solo nosotros entendemos.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Sección: Poesía -->
+            <section id="poesia" class="tab-content w-full hidden">
+                <div class="grid gap-8">
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Aurora en Tus Manos</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+El cielo derrama sus colores
+verdes, azules, violáceos.
+No es el polo,
+es el roce de tu piel
+despertando la luz
+en mitad de la noche.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">- O.M.</footer>
+                    </article>
+                     <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Tinta Nocturna</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Si mis pensamientos fueran tinta
+y el cielo el papel,
+la luna leería cada noche
+ochenta veces tu nombre.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">- O.M.</footer>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Sección: Enlaces Especiales -->
+            <section id="enlaces" class="tab-content w-full hidden">
+                <div class="content-card p-6 md:p-8">
+                    <h2 class="font-display text-3xl text-blue-200 mb-6">Nuestra Banda Sonora</h2>
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-lg bg-black/20 hover:bg-white/10 border border-transparent hover:border-blue-400 transition-all duration-300">
+                                <h3 class="font-display text-2xl text-violet-300">Nuestra Canción</h3>
+                                <p class="text-gray-300">La que sonaba aquella tarde...</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-lg bg-black/20 hover:bg-white/10 border border-transparent hover:border-blue-400 transition-all duration-300">
+                                <h3 class="font-display text-2xl text-violet-300">Un Lugar en el Mundo</h3>
+                                <p class="text-gray-300">El mapa de ese sitio al que volveremos.</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-lg bg-black/20 hover:bg-white/10 border border-transparent hover:border-blue-400 transition-all duration-300">
+                                <h3 class="font-display text-2xl text-violet-300">Poema que Encontramos</h3>
+                                <p class="text-gray-300">Ese que leímos juntos y nos hizo callar.</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Sección: Secretos -->
+            <section id="secretos" class="tab-content w-full hidden">
+                 <div class="grid gap-8">
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-pink-300">Secreto I: El Eco</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <p class="text-gray-300 leading-relaxed italic">
+                            A veces, cuando la casa está en silencio, creo escuchar el eco de tu risa. Y me doy cuenta de que no es un eco, es solo mi corazón que la recuerda tan fuerte que se vuelve sonido.
+                        </p>
+                    </article>
+
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-pink-300">Secreto II: El Miedo</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <p class="text-gray-300 leading-relaxed italic">
+                            El único secreto que guardan las estrellas es el miedo a que una noche dejen de brillar. Es el mismo miedo que siento yo: el de acostumbrarme tanto a tu luz que olvide cómo era la oscuridad.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Sección de Comentarios -->
+        <section class="w-full max-w-4xl mx-auto mt-16 mb-20 content-card p-6 md:p-8">
+            <h2 class="font-display text-3xl text-blue-200 mb-6">Tu Rincón</h2>
+            <p class="text-gray-300 mb-6">Miriam, este espacio es tuyo. Escribe aquí tus impresiones, tus emociones, o simplemente deja una huella de tu paso por este cielo.</p>
+
+            <form id="comment-form" class="mb-8">
+                <textarea id="comment-input" class="w-full h-24 p-4 rounded-lg bg-black/30 border border-blue-800/50 text-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent resize-none" placeholder="Escribe con la tinta de las estrellas..."></textarea>
+                <button type="submit" class="mt-4 px-6 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-violet-500 text-white font-display text-xl hover:from-blue-400 hover:to-violet-400 transition-all duration-300 transform hover:scale-105">
+                    Dejar Huella
+                </button>
+            </form>
+
+            <div id="comment-list" class="space-y-4">
+                <!-- Los comentarios aparecerán aquí -->
+                <div class="p-4 rounded-lg bg-black/20 border border-white/10">
+                    <p class="text-gray-300 italic">"Este es un comentario de ejemplo. Qué bonito todo..."</p>
+                    <span class="text-xs text-blue-300 mt-2 block">- Miriam (ejemplo)</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- 1. Generador de Estrellas ---
+            const skyContainer = document.getElementById('sky-container');
+            const numStars = 200; // Número de estrellas
+            const starLayers = [
+                { class: 'stars', shadow: '7px 7px #FFF', duration: 50 },
+                { class: 'stars-2', shadow: '5px 5px #FFF', duration: 100 },
+                { class: 'stars-3', shadow: '3px 3px #FFF', duration: 150 }
+            ];
+
+            starLayers.forEach(layer => {
+                let boxShadow = '';
+                for (let i = 0; i < numStars; i++) {
+                    boxShadow += `${Math.floor(Math.random() * 2000)}px ${Math.floor(Math.random() * 2000)}px #FFF, `;
+                }
+                boxShadow = boxShadow.slice(0, -2); // Quita la última coma
+
+                const starDiv = document.createElement('div');
+                starDiv.className = layer.class;
+                starDiv.style.boxShadow = boxShadow;
+                starDiv.style.animationDuration = layer.duration + 's';
+                skyContainer.appendChild(starDiv);
+            });
+
+
+            // --- 2. Sistema de Pestañas (Tabs) ---
+            const tabLinks = document.querySelectorAll('.tab-link');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const nav = document.getElementById('tab-nav');
+
+            // Estilo para la pestaña activa
+            function setActiveTab(activeLink) {
+                tabLinks.forEach(link => {
+                    link.classList.remove('active-tab', 'text-white', 'border-blue-300');
+                    link.classList.add('text-blue-200', 'border-transparent');
+                });
+                activeLink.classList.add('active-tab', 'text-white', 'border-blue-300');
+                activeLink.classList.remove('text-blue-200', 'border-transparent');
+            }
+
+            // Mostrar contenido de la pestaña
+            function showTabContent(targetId) {
+                tabContents.forEach(content => {
+                    if (content.id === targetId) {
+                        content.classList.remove('hidden');
+                        // Forzar reflow para que la transición se aplique
+                        void content.offsetWidth;
+                        content.classList.remove('opacity-0', 'translate-y-20px');
+                    } else {
+                        content.classList.add('hidden', 'opacity-0', 'translate-y-20px');
+                    }
+                });
+            }
+
+            // Pestaña activa por defecto
+            setActiveTab(tabLinks[0]);
+            showTabContent('cartas');
+
+            nav.addEventListener('click', function(e) {
+                const link = e.target.closest('.tab-link');
+                if (!link) return;
+
+                const targetId = link.dataset.tab;
+                setActiveTab(link);
+                showTabContent(targetId);
+            });
+
+
+            // --- 3. Botones "Like" ---
+            document.body.addEventListener('click', function(e) {
+                const likeBtn = e.target.closest('.like-btn');
+                if (likeBtn) {
+                    likeBtn.classList.toggle('liked');
+                }
+            });
+
+
+            // --- 4. Formulario de Comentarios ---
+            const commentForm = document.getElementById('comment-form');
+            const commentInput = document.getElementById('comment-input');
+            const commentList = document.getElementById('comment-list');
+
+            commentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const commentText = commentInput.value.trim();
+
+                if (commentText) {
+                    const commentElement = document.createElement('div');
+                    commentElement.className = "p-4 rounded-lg bg-black/20 border border-white/10 animate-fade-in";
+
+                    const textElement = document.createElement('p');
+                    textElement.className = "text-gray-300 italic";
+                    textElement.textContent = `"${commentText}"`;
+
+                    const authorElement = document.createElement('span');
+                    authorElement.className = "text-xs text-blue-300 mt-2 block";
+                    authorElement.textContent = "- Miriam";
+
+                    commentElement.appendChild(textElement);
+                    commentElement.appendChild(authorElement);
+
+                    // Añadir al principio de la lista
+                    commentList.prepend(commentElement);
+
+                    commentInput.value = ''; // Limpiar el campo
+                }
+            });
+
+            // Animación simple de fade-in para nuevos comentarios
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes fade-in {
+                    from { opacity: 0; transform: translateY(-10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+                .animate-fade-in {
+                    animation: fade-in 0.5s ease-out;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
