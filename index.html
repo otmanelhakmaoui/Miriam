@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Miriam: Un Cielo de Secretos</title>
+    <!-- Incluye Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Importa las tipografías poéticas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;700&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configuración de fuentes personalizadas */
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-display {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Cursor de pluma personalizado */
+        /* SVG de pluma (blanca) codificado para URL */
+        html {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76z'%3E%3C/path%3E%3Cline x1='16' y1='8' x2='2' y2='22'%3E%3C/line%3E%3Cline x1='17.5' y1='15' x2='9' y2='15'%3E%3C/line%3E%3C/svg%3E") 0 0, auto;
+        }
+
+        a, button, .like-btn {
+            /* Cursor de pluma (versión "pointer") */
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='white' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76z'%3E%3C/path%3E%3Cline x1='16' y1='8' x2='2' y2='22'%3E%3C/line%3E%3Cline x1='17.5' y1='15' x2='9' y2='15'%3E%3C/line%3E%3C/svg%3E") 0 0, pointer;
+        }
+
+        /* Contenedor del cielo (fondo y estrellas) */
+        #sky-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #000010, #0a0a2a 70%);
+            overflow: hidden;
+            z-index: -2;
+        }
+
+        /* Simulación de estrellas con box-shadow */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            animation: animStar 50s linear infinite;
+        }
+        .stars-2 { animation-duration: 100s; }
+        .stars-3 { animation-duration: 150s; }
+
+        @keyframes animStar {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-2000px); }
+        }
+
+        /* Efecto de Aurora Boreal */
+        #aurora-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora-layer {
+            position: absolute;
+            width: 150%;
+            height: 100%;
+            opacity: 0.15;
+            background: radial-gradient(ellipse at 50% -50%, rgba(50, 150, 255, 0.5), transparent 70%);
+            animation: auroraAnim 20s infinite ease-in-out;
+        }
+
+        .aurora-layer-2 {
+            animation-delay: 5s;
+            animation-duration: 25s;
+            background: radial-gradient(ellipse at 50% -50%, rgba(100, 200, 200, 0.4), transparent 70%);
+        }
+
+        .aurora-layer-3 {
+            animation-delay: 10s;
+            animation-duration: 30s;
+            background: radial-gradient(ellipse at 50% -50%, rgba(150, 100, 220, 0.3), transparent 70%);
+        }
+
+        @keyframes auroraAnim {
+            0% { transform: translateX(-20%) scale(1); opacity: 0.15; }
+            50% { transform: translateX(20%) scale(1.2); opacity: 0.3; }
+            100% { transform: translateX(-20%) scale(1); opacity: 0.15; }
+        }
+
+        /* Estilo de "vidrio" para las tarjetas de contenido */
+        .content-card {
+            background-color: rgba(10, 10, 30, 0.5); /* Fondo oscuro semitransparente */
+            backdrop-filter: blur(10px); /* Efecto de desenfoque */
+            border: 1px solid rgba(176, 196, 255, 0.2); /* Borde sutil azulado */
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        /* Botón de "Like" (Corazón) */
+        .like-btn svg {
+            transition: all 0.3s ease;
+            fill: none;
+            stroke: #cbd5e1; /* Color de borde (gris-azulado) */
+        }
+        .like-btn.liked svg {
+            fill: #f472b6; /* Color de relleno (rosa) */
+            stroke: #f472b6;
+            transform: scale(1.1);
+        }
+
+        /* Transiciones de pestañas */
+        .tab-content {
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .tab-content.hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            position: absolute; /* Evita que ocupe espacio cuando está oculto */
+        }
+
+        /* Estilo para la animación de "like" */
+        .floating-love {
+            position: fixed; /* Fijo en la pantalla, independiente del scroll */
+            font-family: 'Cormorant Garamond', serif;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 1000;
+            pointer-events: none; /* Para que no interfiera con otros clics */
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            /* La animación 'floatAndFade' se aplica aquí */
+            animation: floatAndFade 1.5s ease-out forwards;
+        }
+
+        /* Animación de flotar y desaparecer */
+        @keyframes floatAndFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, 0); /* Comienza en el clic */
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -60px); /* Flota 60px hacia arriba */
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-200 antialiased min-h-screen relative">
+
+    <!-- Contenedor del Cielo (Fondo, Estrellas, Auroras) -->
+    <div id="sky-container">
+        <!-- Se crearán estrellas con JS -->
+    </div>
+    <div id="aurora-container">
+        <div class="aurora-layer"></div>
+        <div class="aurora-layer aurora-layer-2"></div>
+        <div class="aurora-layer aurora-layer-3"></div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="relative min-h-screen flex flex-col items-center justify-start p-4 md:p-8 z-10">
+
+        <header class="text-center my-12 md:my-20">
+            <h1 class="font-display text-6xl md:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-violet-400 to-pink-300">
+                Para Miriam
+            </h1>
+            <i><p class="text-xl md:text-2xl text-blue-200 font-light mt-4">
+                "Y el amor está en el mundo para olvidar al mundo"
+            </i></p>
+        </header>
+
+        <!-- Navegación de pestañas -->
+        <nav class="flex flex-wrap justify-center gap-4 md:gap-8 mb-10" id="tab-nav">
+            <button data-tab="cartas" class="tab-link font-display text-2xl text-blue-200 hover:text-white transition duration-300 border-b-2 border-transparent hover:border-blue-300 active-tab">Cartas</button>
+            <button data-tab="poesia" class="tab-link font-display text-2xl text-blue-200 hover:text-white transition duration-300 border-b-2 border-transparent hover:border-blue-300">Poesía</button>
+            <button data-tab="enlaces" class="tab-link font-display text-2xl text-blue-200 hover:text-white transition duration-300 border-b-2 border-transparent hover:border-blue-300">Enlaces</button>
+            <button data-tab="secretos" class="tab-link font-display text-2xl text-blue-200 hover:text-white transition duration-300 border-b-2 border-transparent hover:border-blue-300">Secretos</button>
+        </nav>
+
+        <!-- Contenedor de Contenido Principal -->
+        <main class="w-full max-w-4xl mx-auto relative">
+
+            <!-- Sección: Cartas -->
+            <section id="cartas" class="tab-content w-full">
+                <div class="grid gap-8">
+                    <!-- Carta 1 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Unu: 29 octombrie 2025</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </button>
+                        </header>
+                        <div class="text-gray-300 space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Dulcisima Miriam,
+
+Llevo unos días con la cabeza algo extraña; no comprendo por qué todos los que nos rodean intentan advertirme o amenazarme. A veces tengo miedo de ser yo, porque siendo yo he causado que esa gente confunda mis intenciones. La realidad es que quiero vivir en paz, quiero vivir como me pida mi ser y despreocuparme por lo que piensen o no. Praise, Daniela, Jing y demás… quiero parar de escuchar cuán deplorable soy y por qué alguien es mejor que yo sin siquiera pedirlo. Quiero verte sin pensar que tal vez no debo.
+Me entristece verdaderamente que causen efecto en mí y me hagan dudar de mí mismo. Me causa terrible horror pensar que están en lo cierto y que no soy consciente, porque en el sitio donde estoy me siento muy cómodo, y lo único que mueve mares turbios son sus voces, voces que, a priori, valoro demasiado.
+En este momento me encuentro solo en el consell, sentado en la silla en la que suele sentarse Praise, con una Coca-Cola —de las que odias y a mí me encantan—. Son mi alcohol, y ahora que me adviertes de sus peligros, me gusta más. Tengo algunas actitudes autodestructivas, o bueno, para ti lo serían. Tomo Coca-Cola ahora mismo porque estoy entristecido, porque siento que, tomándola, no puedo alcanzar un umbral más bajo. Mejora mi ánimo porque recuerdo sensaciones de viejos tiempos relacionadas con este sabor.
+                        </div>
+                    </article>
+
+                    <!-- Carta 2 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Doi: 31 octombrie 2025</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </button>
+                        </header>
+                        <div class="text-gray-300 space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Amada mía,
+
+Ruego entre fantasías varias una realidad algo distinta a la que sostenemos. Me siento más libre que nunca y no entiendo esta libertad, porque pienso que ahora es cuando más ataduras tengo. Te quiero de una forma distinta, madura y emocional. Siento tanta felicidad por lo que me has mostrado; he visto facetas que no comprendo de ti y que encienden cada parte de mí. La realidad es que ahora las cartas serán más difíciles; dejaré de ser tan discreto y se apoderará de mí el verso, porque el verso siempre ha sido de amar, siempre he amado en verso.
+Tanto que dudo que mi prosa cause tanto en ti como mi verso, porque ahora nuestras máscaras han caído por completo y nos hemos visto los rostros desnudos. Las intenciones han brotado tan de repente que parece que hubieran sido previstas para ese día. Henry Miller se ha convertido en una realidad; somos como Henry, habiéndolo degradado juntos. Ese hombre, tal vez, lo único que perseguía era el fin del mundo: un mundo que nos ata, nos compromete, nos aturde y no nos deja ser libres. Somos tan reclusos como cualquier esclavo, porque las ataduras mentales a menudo no tienen llave.
+Piensa en lo que debió sentir Henry liberándose de todo, escribiendo la carta más romántica de la historia a alguien que no permanecería a su lado eternamente. Se debió sentir como cuando te di el primer abrazo: único. Recordando cada momento con Anaïs. No somos ellos, pero nos parecemos. Nuestra realidad, tan distópica, de la que solo me mantienen despierto las marcas que dejas en el camino, verdaderamente es tangible, no es onírica. Tú y yo nos estamos queriendo de una forma distinta a la que me han querido nunca.
+He visto tantos buenos tratos de ti; nunca había tenido nada igual. Nadie me había escrito nunca una carta en forma de corazón, nadie me había valorado tanto ni me había acompañado durante días a diferentes situaciones con tal intensidad. Nadie me había amado tanto como tú, y escribo esto brotando lágrimas, porque verdaderamente te siento muy irreal.
+No soy capaz de admitir que existes en voz alta, porque moriría si no fuera conmigo. Prefiero pensar, en parte, que mi cabeza divaga entre recuerdos falsos. ¿Cómo podré soportar esta semana sin verte? No sabré cómo estás, ni qué está pasando por tu cabeza. Eres tan única.
+Tu voz, tu olor, tu cuerpo… todo canta la misma melodía para aturdirme. Son unísonos y perfectos, juzgan bien cuándo manifestarse y provocan a mi bestia, que empieza a encontrar mil razones de por qué poseerte es mi derecho, de por qué tu cuerpo ha de pertenecerme y de por qué tus lunares han de formar parte de mí.
+No te miento: tengo miedo de que te alejes eternamente. No soy capaz de percibir un día sin esa complicidad tuya y el tacto de tu piel, sin tu mirada penetrante y colorida que rasga cada parte de mi cerebro y deja en él un rastro eterno.
+Miriam, debería decirte que esta noche me siento más solo sin tus mensajes, sin la posibilidad de verte, sin la sensación de que me perteneces. Porque, si fuera capaz, fundiría tu ser con el mío.
+Sin embargo, pienso algo extraño desde que te conozco: yo siempre pecaba de un miedo rotundo a la eternidad, y ahora me parece precaria, me parece una palabra finita.
+Tengo tu carta en forma de corazón en mi cartera y la llevo a todos los sitios; no te despegas de mí, porque tus letras me persiguen y tu olor en mi pijama sigue candente. Hoy me he despertado algo agitado, con la cabeza algo dolida y los sentimientos a flor de piel. He visto tus mensajes y he releído la carta. Te he amado lo suficiente, y luego he ido a la UJI después de cambiarme.
+He estudiado un poco y me he sentado con Santiago y Praise. Santi me ha dado de su comida, y me han caído varias lágrimas pordioseras; ha sido un gesto hermoso de su parte. Praise, sin embargo, estaba enfadada conmigo. Le he insistido un montón en hablar del tema y, finalmente, ha accedido. He caminado con ella muy nervioso, intentando explicar qué había hecho mal y qué no, y ella sonreía, pero no con la luz de siempre; sonreía porque estaba incómoda.
+Tras un rato intentando dar explicaciones, me ha echado una mano, ha dado ella sus explicaciones y hemos llegado a la conclusión de que yo utilizo palabras en situaciones problemáticas que tal vez minimizan los sentimientos de mi interlocutor. Digo cosas como “Perdón, pero tal y tal”. Ese “pero” mío es problemático y puede ofender mucho. Soy de los que buscan un significado a sus problemas, y el “pero” me consigue eso: dejar de sentirme mal, porque me convenzo a mí mismo de que no era para tanto.
+Praise fue adaptándose a mí, sonriendo más y mejor, hasta que me ha perdonado. He visto el perdón en sus ojos y la sonrisa de siempre, la rotura de la tensión y la felicidad de compartir tiempo. Ha sido hermoso.
+Miriam, espero que estés bien, a salvo y con la mente tranquila. Acabo de ver la ropa con la que me duermes y no puedo sentirme más atraído.
+¿Dónde está el límite?
+¿Qué me hará no querer formar parte de ti?
+                        </div>
+                    </article>
+
+                    <!-- Carta 3 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Trei: 1 noiembrie 2025</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </button>
+                        </header>
+                        <div class="text-gray-300 space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Amanecí en la casa en la que he vivido siempre, algo cansado por estos días tan frenéticos. A menudo es un lugar de reconciliación, porque veo a mis familiares más cercanos rondando por las calles y a mis amigos. Es un lugar donde asiento que soy adulto y mis pensamientos empiezan a esclarecerse.
+Mi padre, cuando vuelvo, me consulta sobre su carrera y sobre la mía; me pregunta cómo voy con los estudios. Mi madre siempre dice lo mismo: pone una cara enfadada, me ofrece comida. Cuando la abrazo y beso, sonríe y empieza a decirme que tal vez he encontrado una mujer en Castellón y por eso tardo en volver. Yo, como siempre, niego eso, y empezamos a hablar de cómo están ellos.
+Mi madre siempre dice que está enferma, aunque esté perfecta; y mi padre, cada vez más joven, ha encontrado su felicidad. Es sorprendente. Mi propio padre me fascina como persona; hubiéramos sido muy buenos amigos de haber sido jóvenes los dos. Pero, como la edad es muy dispar y mi padre está en una posición de padre, es difícil ser más cercanos de lo que somos.
+Mi madre, sin embargo, parece haber perdido el sentido de la juventud y cada vez vive más encerrada en sí misma. Es una mujer espléndida, pero con varias trabas de la vida, como he dicho anteriormente.
+Mis hermanos, como siempre ocupados con su vida, me sonríen al entrar, y cada vez son más intelectuales. Hoy, en la mesa para desayunar, debatían sobre por qué las notas eran un número y no definían el trabajo ni la capacidad intelectual de cada uno. Mi padre sostenía eso y, a la vez, decía que por orgullo quería sacar buenas notas; que le motivaba mucho obtener buenos resultados. Yo intentaba meter en banda que había tenido una semana de estudio curiosa.
+Mi familia cada vez se ha vuelto más devota a la inteligencia, y mi padre, la cumbre de eso, sonríe más feliz que nunca. Ama ver a sus hijos tener argumentos sólidos y contrastarlos con los suyos; es alucinante este ambiente tan elevado. Olvidaba que casi todos en mi casa pecaban de racionalidad, menos mi madre, que es una mujer más emocional, con argumentos más sesgados, pero válidos. Es una mesa de corrientes filosóficas, y me incitan aún más estas mentes prodigiosas que comparten casi toda mi genética.
+Regresando a mi terrible gana de contemplarte, como hace unos días, a unos escasos centímetros de mí, con una lascivia intensa y unos ojos tan penetrantes como tu voz; moviendo tus dulces manos a sitios escondidos de mi cuerpo, deseándome de forma tan espléndida. Peco de ver ese momento cada vez que mi mente implora tu presencia; peco de pensar en tu belleza tan rotunda y concisa, como lo son tus palabras. Deseo más de ti, Mimi, deseo todo de ti y que me repitas todas esas frases escondidas, mil y una vez.
+¿Por qué la reciprocidad es tan placentera, Miriam? ¿Por qué ha de ser tan pacífica, tan inexplicable? Ya no siento cosas extrañas en mi cabeza; ahora solo te escucho a ti y vivo aturdido. Nada me molesta de nuestra situación; vivo conforme, y mi conformidad ya no me invita al delirio. Solo quiero que estés bien y que no me olvides nunca. No quiero ser como aquellos que apagaron tus recuerdos por sus apetencias. Quiero que tus recuerdos junto a mí sean un lugar al que acudir en tiempos de desorden. Quiero ser paz.
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Sección: Poesía -->
+            <section id="poesia" class="tab-content w-full hidden">
+                <div class="grid gap-8">
+                    <!-- Poema 1 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Unu: LI- 51 FLECHAZO</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Semejante aun dios
+se me aparece aquel,
+superior a los
+dioses, si es lícito,
+que sentado frente a
+ti, sin cesar,
+te observa y escucha
+reír dulcemente, lo
+que a mí, desgraciado,
+todos los sentidos
+me arrebata:
+Lesbia, en cuanto te
+veo,
+mi voz se apaga,
+la lengua se torna
+torpe, y bajo mis miembros
+comienza a manar una
+llama;
+me zumban los oídos
+y una noche
+doble cubre mis
+ojos.
+El ocio, Catulo, te
+es pernicioso;
+en el ocio te
+exaltas e impacientas.
+El ocio ya perdió
+antes muchos reyes
+y ciudades felices.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Catulo</footer>
+                    </article>
+
+                    <!-- Poema 2 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Doi: V-5 BESOS PARA CATULO</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Vivamos, Lesbia mía,
+y amemos,
+y a las
+maledicencias de los viejos severos
+démosles menos
+valor que a una moneda.
+Los astros pueden
+morir y volver;
+pero nosotros, una
+vez que muera nuestra breve luz,
+deberemos dormir una
+última noche perpetua.
+Dame mil besos,
+luego cien mil;
+luego otros mil,
+luego otros cien mil;
+luego hasta otros
+mil, luego cien mil.
+Después, hechos ya
+muchísimos miles,
+revolvámoslos, para
+que no lo sepamos nosotros,
+ni ningún malvado
+pueda mirarnos con malos ojo,
+cuando sepa cuántos
+besos nos dimos.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Catulo</footer>
+                    </article>
+
+                    <!-- Poema 3 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Trei: VII-7 BESOS PARA LESBIA</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Me preguntas,
+cuántos besos tuyos,
+Lesbia, me serían
+más que suficientes,
+tantos como el
+número de las arenas de Libia
+yace en Cirene, de
+laserpicio plena,
+entre el oráculo
+del ardiente Júpiter
+y el túmulo del
+anciano Bato;
+o cuántos astros,
+al callar la noche,
+ven los amores
+ocultos de los hombres;
+sólo esos besos
+satisfarán
+a Catulo el loco más
+que suficientemente,
+que ni contarlos
+podrán los curiosos
+ni con sus malas
+lenguas hechizarlos.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Catulo</footer>
+                    </article>
+
+                    <!-- Poema 4 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Patru: EL POETA DICE LA VERDAD</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Quiero llorar mi
+pena y te lo digo
+para que tú me
+quieras y me llores
+en un anochecer de
+ruiseñores
+con un puñal, con
+besos y contigo.
+
+Quiero matar al
+único testigo
+para el asesinato de
+mis flores
+y convertir mi
+llanto y mis sudores
+en eterno montón de
+duro trigo.
+
+Que no se acabe
+nunca la madeja
+del te quiero me
+quieres, siempre ardida
+con decrépito sol y
+luna vieja.
+
+Que lo que no me des
+y no te pida
+será para la
+muerte, que no deja
+ni sombra por la
+carne estremecida.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Lorquito</footer>
+                    </article>
+
+                    <!-- Poema 5 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Cinci: EL POETA PIDE A SU AMOR QUE LE ESCRIBA</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Amor de mis
+entrañas, viva muerte,
+en vano espero tu
+palabra escrita
+y pienso, con la
+flor que se marchita,
+que si vivo sin mí
+quiero perderte.
+
+El aire es inmortal,
+la piedra inerte
+ni conoce la sombra
+ni la evita.
+Corazón interior no
+necesita
+la miel helada que
+la luna vierte.
+
+Pero yo te sufrí,
+rasgué mis venas,
+tigre y paloma,
+sobre tu cintura
+en duelo de
+mordiscos y azucenas.
+
+Llena, pues, de
+palabras mi locura
+o déjame vivir en
+mi serena noche
+del alma para
+siempre oscura.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Lorquito</footer>
+                    </article>
+
+                    <!-- Poema 6 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Șase: SONETO DE LA DULCE QUEJA</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Tengo miedo a perder
+la maravilla
+de tus ojos de
+estatua y el acento
+que me pone de noche
+en la mejilla
+la solitaria rosa de
+tu aliento.
+
+Tengo pena de ser en
+esta orilla
+tronco sin ramas, y
+lo que más siento
+es no tener la flor,
+pulpa o arcilla,
+para el gusano de mi
+sufrimiento.
+
+Si tú eres el
+tesoro oculto mío,
+si eres mi cruz y mi
+dolor mojado,
+si soy el perro de
+tu señorío.
+
+No me dejes perder
+lo que he ganado
+y decora las aguas
+de tu río
+con hojas de mi
+Otoño enajenado.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Lorquito</footer>
+                    </article>
+
+                    <!-- Poema 7 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Șapte: NOCHE DEL AMOR INSOMNE</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Noche arriba los dos
+con luna llena,
+yo me puse a llorar
+y tú reías.
+Tu desdén era un
+dios, las quejas mías
+momentos y palomas
+en cadena
+
+Noche abajo los dos.
+Cristal de pena,
+llorabas tú por
+hondas lejanías.
+Mi dolor era un
+grupo de agonías
+sobre tu débil
+corazón de arena.
+
+La aurora nos unió
+sobre la cama,
+las bocas puestas
+sobre el chorro helado
+de una sangre sin
+fin que se derrama.
+
+Y el sol entró por
+el balcón cerrado
+y el coral de la
+vida abrió su rama
+sobre mi corazón
+amortajado.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Lorquito</footer>
+                    </article>
+
+                    <!-- Poema 8 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Opt: A CARMELA CONDON, AGRADECIENDOLE UNAS MUÑECAS</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Una luz de jacinto
+me ilumina la mano
+al escribir tu
+nombre de tinta y cabellera
+y en la neutra
+ceniza de mi verso quisiera
+silbo de luz y
+arcilla de caliente verano.
+
+Un Apolo de hueso
+borra el cauce inhumano
+donde mi sangre teje
+juncos de primavera.
+Aire débil de
+alumbre y aguja de quimera
+pone loco de espigas
+el silencio del grano.
+
+En este duelo a
+muerte con la virgen poesía,
+duelo de rosa y
+verso, de número y locura,
+tu regalo renueva
+sal y vieja alegría.
+
+¡Oh pequeña morena
+de delgada cintura!
+¡Oh Perú de metal
+y de melancolía!
+¡Oh España! ¡Oh
+luna muerta sobre la piedra dura!
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Lorquito</footer>
+                    </article>
+
+                    <!-- Poema 9 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Nouă: Poema XV</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Me gustas cuando
+callas porque estás como ausente,
+y me oyes desde
+lejos, y mi voz no te toca.
+Parece que los ojos
+se te hubieran volado
+y parece que un beso
+te cerrara la boca.
+Como todas las cosas
+están llenas de mi alma
+emerges de las
+cosas, llena del alma mía.
+Mariposa de sueño,
+te pareces a mi alma,
+y te pareces a la
+palabra melancolía;
+Me gustas cuando
+callas y estás como distante.
+Y estás como
+quejándote, mariposa en arrullo.
+Y me oyes desde
+lejos, y mi voz no te alcanza:
+déjame que me calle
+con el silencio tuyo.
+Déjame que te hable
+también con tu silencio
+claro como una
+lámpara, simple como un anillo.
+Eres como la noche,
+callada y constelada.
+Tu silencio es de
+estrella, tan lejano y sencillo.
+Me gustas cuando
+callas porque estás como ausente.
+Distante y dolorosa
+como si hubieras muerto.
+Una palabra
+entonces, una sonrisa bastan.
+Y estoy alegre,
+alegre de que no sea cierto
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Pablo Neruda</footer>
+                    </article>
+
+                    <!-- Poema 10 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Zece: Poema XVI</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+En mi cielo al
+crepúsculo eres como una nube
+y tu color y forma
+son como yo los quiero
+Eres mía, eres mía,
+mujer de labios dulces
+y viven en tu vida
+mis infinitos sueños.
+La lámpara de mi
+alma te sonrosa los pies,
+el agrio vino mío
+es más dulce en tus labios:
+oh segadora de mi
+canción de atardecer,
+Cómo te sienten mía
+mis sueños solitarios!
+Eres mía, eres mía,
+voy gritando en la brisa
+de la tarde, y el
+viento arrastra mi voz viuda.
+Cazadora del fondo
+de mis ojos, tu robo
+estanca como el agua
+tu mirada nocturna.
+En la red de mi
+música estás presa, amor mío,
+y mis redes de
+música son anchas como el cielo.
+Mi alma nace a la
+orilla de tus ojos de luto.
+En tus ojos de luto
+comienza el país del sueño.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Pablo Neruda</footer>
+                    </article>
+
+                    <!-- Poema 11 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Unsprezece: Poema XVII</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Pensando, enredando
+sombras en la profunda soledad.
+Tú también estás
+lejos, ah más lejos que nadie.
+Pensando, soltando
+pájaros, desvaneciendo imágenes, enterrando lámparas.
+Campanario de
+brumas, qué lejos, allá arriba!
+Ahogando lamentos,
+moliendo esperanzas sombrías, molinero taciturno,
+se te viene de
+bruces la noche, lejos de la ciudad.
+Tu presencia es
+ajena, extraña a mí como una cosa.
+Pienso, camino
+largamente, mi vida antes de ti.
+Mi vida antes de
+nadie, mi áspera vida.
+El grito frente al
+mar, entre las piedras,
+corriendo libre,
+loco, en el vaho del mar.
+La furia triste, el
+grito, la soledad del mar.
+Desbocado, violento,
+estirado hacia el cielo.
+Tú, mujer, qué
+eras allí, qué raya, qué varilla
+de ese abanico
+inmenso? Estabas lejos como ahora.
+Incendio en el
+bosque! Arde en cruces azules.
+Arde, arde, llamea,
+chispea en árboles de luz.
+Se derrumba,
+crepita. Incendio. Incendio.
+Y mi alma baila
+herida de virutas de fuego.
+Quién llama? Qué
+silencio poblado de ecos?
+Hora de la
+nostalgia, hora de la alegría, hora de la soledad.
+Hora mía entre
+todas!
+Bocina en que el
+viento pasa cantando.
+Tanta pasión de
+llanto anudada a mi cuerpo.
+Sacudida de todas
+las raíces,
+asalto de todas las
+olas!
+Rodaba, alegre,
+triste, interminable, mi alma.
+Pensando, enterrando
+lámparas en la profunda soledad.
+Quién eres tú,
+quién eres?
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Pablo Neruda</footer>
+                    </article>
+
+                    <!-- Poema 12 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Doisprezece: Poema XVIII</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Aquí te amo.
+En los oscuros pinos
+se desenreda el viento.
+Fosforece la luna
+sobre las aguas errantes.
+Andan días iguales
+persiguiéndose.
+Se descine la niebla
+en danzantes figuras.
+Una gaviota de plata
+se descuelga del ocaso.
+A veces una vela.
+Altas, altas estrellas.
+O la cruz negra de
+un barco.
+Solo.
+A veces amanezco, y
+hasta mi alma esta húmeda.
+Suena, resuena el
+mar lejano.
+Este es un puerto.
+Aquí te amo.
+Aquí te amo y en
+vano te oculta el horizonte.
+Te estoy amando aún
+entre estas frías cosas.
+A veces van mis
+besos en esos barcos graves,
+que corren por el
+mar hacia donde no llegan.
+Ya me veo olvidado
+como estas viejas anclas.
+son más tristes los
+muelles cuando atraca la tarde.
+Se fatiga mi vida
+inútilmente hambrienta.
+Amo lo que no tengo.
+Estás tú tan distante.
+Mi hastío forcejea
+con los lentos crepúsculos.
+Pero la noche llega
+y comienza a cantarme.
+La luna hace girar
+su rodaje de sueño.
+Me miran con tus
+ojos las estrellas más grandes.
+Y como yo te amo,
+los pinos en el viento,
+quieren cantar tu
+nombre con sus hojas de alambre.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Pablo Neruda</footer>
+                    </article>
+
+                    <!-- Poema 13 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Treisprezece: Poema XX</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Puedo escribir los
+versos más tristes esta noche.
+
+Escribir, por
+ejemplo: "La noche está estrellada,
+y tiritan, azules,
+los astros, a lo lejos".
+
+El viento de la
+noche gira en el cielo y canta.
+
+Puedo escribir los
+versos más tristes esta noche.
+Yo la quise, y a
+veces ella también me quiso.
+
+En las noches como
+ésta la tuve entre mis brazos.
+La besé tantas
+veces bajo el cielo infinito.
+
+Ella me quiso, a
+veces yo también la quería.
+Cómo no haber amado
+sus grandes ojos fijos.
+
+Puedo escribir los
+versos más tristes esta noche.
+Pensar que no la
+tengo. Sentir que la he perdido.
+
+Oir la noche
+inmensa, más inmensa sin ella.
+Y el verso cae al
+alma como al pasto el rocío.
+
+Qué importa que mi
+amor no pudiera guardarla.
+La noche está
+estrellada y ella no está conmigo.
+
+Eso es todo. A lo
+lejos alguien canta. A lo lejos.
+Mi alma no se
+contenta con haberla perdido.
+
+Como para acercarla
+mi mirada la busca.
+Mi corazón la
+busca, y ella no está conmigo.
+
+La misma noche que
+hace blanquear los mismos árboles.
+Nosotros, los de
+entonces, ya no somos los mismos.
+
+Ya no la quiero, es
+cierto, pero cuánto la quise.
+Mi voz buscaba el
+viento para tocar su oído.
+
+De otro. Será de
+otro. Como antes de mis besos.
+Su voz, su cuerpo
+claro. Sus ojos infinitos.
+
+Ya no la quiero, es
+cierto, pero tal vez la quiero.
+Es tan corto el
+amor, y es tan largo el olvido.
+
+Porque en noches
+como ésta la tuve entre mis brazos,
+mi alma no se
+contenta con haberla perdido.
+
+Aunque éste sea el
+último dolor que ella me causa,
+y éstos sean los
+últimos versos que yo le escribo.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Pablo Neruda</footer>
+                    </article>
+
+                    <!-- Poema 14 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Paisprezece: Al sol porque salió estando con una dama y le fue forzoso dejarla-XLVI</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Ya besando unas
+manos cristalinas,
+ya anudándome a un
+liso y blanco cuello;
+ya esparciendo por
+él aquel cabello,
+que Amor sacó entre
+el oro de sus minas;
+
+ya bebiendo en
+aquellas perlas finas
+palabras dulces mil
+sin merecello,
+ya cogiendo de cada
+labio bello
+purpúreas rosas sin
+temor de espinas,
+
+estaba, oh claro
+sol, envidioso,
+cuando tu luz,
+hiriéndome los ojos,
+mató mi gloria y
+acabó mi suerte.
+
+Si el cielo ya no es
+menos poderoso,
+porque no den los
+tuyos más enojos,
+rayo, como a tu
+hijo, te den muerte.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Luis de Góngora</footer>
+                    </article>
+
+                    <!-- Poema 15 -->
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-blue-200">Cincisprezece: LXXV</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <blockquote class="text-gray-300 italic space-y-4 leading-relaxed" style="white-space: pre-wrap;">
+Celos de quien bien
+ama, amargo freno,
+que a un tiempo me
+corréis y paráis fuerte;
+sombras de la
+enojosa y triste muerte,
+tiniebla que se
+opone al sol sereno.
+
+Víboras encubiertas
+en el seno
+de dulces flores,
+mal que no se advierte,
+tras prósperos
+principios triste suerte,
+y en sabroso manjar
+mortal veneno.
+
+¿De cuál fruta
+infernal acá salistes,
+ruina universal de
+los mortales?
+¡Ay! ¿por qué
+perseguís mis ojos tristes?
+
+Vuelve al infierno
+ya, dejad mis males;
+maldito sea el punto
+en que nacistes,
+que bien bastaba
+amor sin furias tales.
+                        </blockquote>
+                        <footer class="mt-4 text-right text-blue-200">-Luis de Góngora</footer>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Sección: Enlaces Especiales -->
+            <section id="enlaces" class="tab-content w-full hidden">
+                <div class="content-card p-6 md:p-8">
+
+                    <!-- Subsección de Música -->
+                    <h2 class="font-display text-3xl text-blue-200 mb-6">Nuestra Banda Sonora</h2>
+                    <ul class="space-y-4 mb-10">
+                        <li>
+                            <a href="https://youtu.be/dH7_By3Y2i0?si=mc2a_3rgcDSKeuim" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-lg bg-black/20 hover:bg-white/10 border border-transparent hover:border-blue-400 transition-all duration-300">
+                                <h3 class="font-display text-2xl text-violet-300">La Distancia</h3>
+                                <p class="text-gray-300">Manuel Medrano</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://youtu.be/bwEhXZIJads?si=3c0Kmp4xy-j1MEQG" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-lg bg-black/20 hover:bg-white/10 border border-transparent hover:border-blue-400 transition-all duration-300">
+                                <h3 class="font-display text-2xl text-violet-300">La Noche Más Linda</h3>
+                                <p class="text-gray-300">Adalberto Santiago</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://youtu.be/Poyq6Fsra_A?si=p13IfIeumVHwv-0k" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-lg bg-black/20 hover:bg-white/10 border border-transparent hover:border-blue-400 transition-all duration-300">
+                                <h3 class="font-display text-2xl text-violet-300">No Me Toquen Ese Vals</h3>
+                                <p class="text-gray-300">Julio Jaramillo</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://youtu.be/flMNxME0Bz0?si=VCJvyWvvXk329m55" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-lg bg-black/20 hover:bg-white/10 border border-transparent hover:border-blue-400 transition-all duration-300">
+                                <h3 class="font-display text-2xl text-violet-300">Moon Talk</h3>
+                                <p class="text-gray-300">Kidd Keo</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://youtu.be/uPD0QOGTmMI?si=GnNnwvhROIEjTTrB" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-lg bg-black/20 hover:bg-white/10 border border-transparent hover:border-blue-400 transition-all duration-300">
+                                <h3 class="font-display text-2xl text-violet-300">Die For You</h3>
+                                <p class="text-gray-300">The Weeknd</p>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Subsección de Cartas -->
+                    <h2 class="font-display text-3xl text-blue-200 mb-6">Inspiración</h2>
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="https://cartasfamosas.blogspot.com/search/label/Carta%20de%20Beethoven%20a%20su%20%22amada%20inmortal%22" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-lg bg-black/20 hover:bg-white/10 border border-transparent hover:border-blue-400 transition-all duration-300">
+                                <h3 class="font-display text-2xl text-violet-300">Beethoven a su "amada immortal"</h3>
+                                <p class="text-gray-300">cartasfamosas.blogspot.com</p>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://cartasfamosas.blogspot.com/search/label/Cartas%20de%20V%C3%ADctor%20Hugo%20y%20Juliette%20Drouet" target="_blank" rel="noopener noreferrer" class="block p-4 rounded-lg bg-black/20 hover:bg-white/10 border border-transparent hover:border-blue-400 transition-all duration-300">
+                                <h3 class="font-display text-2xl text-violet-300">Víctor Hugo y Juliette Drouet</h3>
+                                <p class="text-gray-300">cartasfamosas.blogspot.com</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Sección: Secretos -->
+            <section id="secretos" class="tab-content w-full hidden">
+                 <div class="grid gap-8">
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-pink-300">Inseguridades</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <p class="text-gray-300 leading-relaxed italic">
+                            Aunque parezca extraño, mi nariz me causa algún tipo de reparo; me parece asimétrica, por eso es una facción que valoro mucho en los demás. Además, mi cuerpo es imperfecto: necesito bajar un par de kilos.
+                        </p>
+                    </article>
+
+                    <article class="content-card p-6 md:p-8">
+                        <header class="flex justify-between items-center mb-4">
+                            <h2 class="font-display text-3xl text-pink-300">Miedos</h2>
+                            <button class="like-btn p-2 rounded-full hover:bg-white/10 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                            </button>
+                        </header>
+                        <p class="text-gray-300 leading-relaxed italic">
+                            Como relaté anteriormente, la muerte es mi mayor miedo. La muerte me parece el final de un cuento demasiado corto; aún no me siento preparado para afrontarla: es un examen para el que no he estudiado casi nada.
+                            Y, aunque parezca extraño, tengo más miedos: tengo miedo a sentirme insuficiente, a que algún día me falten fuerzas para proteger a alguien que quiero, y me da un vasto terror no estar en el momento adecuado para evitar alguna desgracia.
+                            Me dan miedo los escorpiones; mataron a mi abuelo.
+
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Sección de Comentarios -->
+        <section class="w-full max-w-4xl mx-auto mt-16 mb-20 content-card p-6 md:p-8">
+            <h2 class="font-display text-3xl text-blue-200 mb-6">Tu Rincón</h2>
+            <p class="text-gray-300 mb-6">Miriam, este espacio es tuyo. Escribe aquí tus impresiones, tus emociones, o simplemente deja una huella de tu paso por este cielo.</p>
+
+            <form id="comment-form" class="mb-8">
+                <textarea id="comment-input" class="w-full h-24 p-4 rounded-lg bg-black/30 border border-blue-800/50 text-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent resize-none" placeholder="Escribe con la tinta de las estrellas..."></textarea>
+                <button type="submit" class="mt-4 px-6 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-violet-500 text-white font-display text-xl hover:from-blue-400 hover:to-violet-400 transition-all duration-300 transform hover:scale-105">
+                    Dejar Huella
+                </button>
+            </form>
+
+            <div id="comment-list" class="space-y-4">
+                <!-- Los comentarios aparecerán aquí -->
+                <div class="p-4 rounded-lg bg-black/20 border border-white/10">
+                    <p class="text-gray-300 italic">"Este es un comentario de ejemplo. Qué bonito todo..."</p>
+                    <span class="text-xs text-blue-300 mt-2 block">- Miriam (ejemplo)</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- 1. Generador de Estrellas ---
+            const skyContainer = document.getElementById('sky-container');
+            const numStars = 200; // Número de estrellas
+            const starLayers = [
+                { class: 'stars', shadow: '7px 7px #FFF', duration: 50 },
+                { class: 'stars-2', shadow: '5px 5px #FFF', duration: 100 },
+                { class: 'stars-3', shadow: '3px 3px #FFF', duration: 150 }
+            ];
+
+            starLayers.forEach(layer => {
+                let boxShadow = '';
+                for (let i = 0; i < numStars; i++) {
+                    boxShadow += `${Math.floor(Math.random() * 2000)}px ${Math.floor(Math.random() * 2000)}px #FFF, `;
+                }
+                boxShadow = boxShadow.slice(0, -2); // Quita la última coma
+
+                const starDiv = document.createElement('div');
+                starDiv.className = layer.class;
+                starDiv.style.boxShadow = boxShadow;
+                starDiv.style.animationDuration = layer.duration + 's';
+                skyContainer.appendChild(starDiv);
+            });
+
+
+            // --- 2. Sistema de Pestañas (Tabs) ---
+            const tabLinks = document.querySelectorAll('.tab-link');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const nav = document.getElementById('tab-nav');
+
+            // Estilo para la pestaña activa
+            function setActiveTab(activeLink) {
+                tabLinks.forEach(link => {
+                    link.classList.remove('active-tab', 'text-white', 'border-blue-300');
+                    link.classList.add('text-blue-200', 'border-transparent');
+                });
+                activeLink.classList.add('active-tab', 'text-white', 'border-blue-300');
+                activeLink.classList.remove('text-blue-200', 'border-transparent');
+            }
+
+            // Mostrar contenido de la pestaña
+            function showTabContent(targetId) {
+                tabContents.forEach(content => {
+                    if (content.id === targetId) {
+                        content.classList.remove('hidden');
+                        // Forzar reflow para que la transición se aplique
+                        void content.offsetWidth;
+                        content.classList.remove('opacity-0', 'translate-y-20px');
+                    } else {
+                        content.classList.add('hidden', 'opacity-0', 'translate-y-20px');
+                    }
+                });
+            }
+
+            // Pestaña activa por defecto
+            setActiveTab(tabLinks[0]);
+            showTabContent('cartas');
+
+            nav.addEventListener('click', function(e) {
+                const link = e.target.closest('.tab-link');
+                if (!link) return;
+
+                const targetId = link.dataset.tab;
+                setActiveTab(link);
+                showTabContent(targetId);
+            });
+
+
+            // --- 3. Botones "Like" ---
+            document.body.addEventListener('click', function(e) {
+                const likeBtn = e.target.closest('.like-btn');
+                if (likeBtn) {
+                    likeBtn.classList.toggle('liked');
+
+                    // --- INICIO DE LA NUEVA ANIMACIÓN "TE IUBESC" ---
+
+                    // 1. Definimos el SVG del mastín (estilo pluma)
+                    const mastiffSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.33.17 1.89.46.4.19.78.44 1.1.73A4.97 4.97 0 0 1 17.5 8c0 1.5-1 2.75-2.3 3.44l-1.03.54c-1.1.58-1.7.9-2.17 1.02-.47.11-1 .11-1.47 0-.47-.12-1.07-.44-2.17-1.02l-1.03-.54C6.1 10.75 5.1 9.5 5.1 8c0-.78.21-1.5.6-2.12.33-.53.77-1.01 1.3-1.39.4-.29.78-.54 1.1-.73C8.67 5.17 9.33 5 10 5h2zM2 13.06c0-1.1.8-2 1.8-2.2l1.3-.27c.4-.08.8-.08 1.1 0l1.3.27c1 .2 1.8 1.1 1.8 2.2v4.44c0 .8-.5 1.5-1.2 1.8l-.9.4c-.4.18-.9.18-1.3 0l-.9-.4c-.7-.3-1.2-1-1.2-1.8V13.06zM22 13.06c0-1.1-.8-2-1.8-2.2l-1.3-.27c-.4-.08-.8-.08-1.1 0l-1.3.27c-1 .2-1.8 1.1-1.8 2.2v4.44c0 .8.5 1.5 1.2 1.8l.9.4c.4.18.9.18 1.3 0l.9-.4c.7-.3 1.2-1-1.2-1.8V13.06z"/></svg>`;
+
+                    // 2. Creamos el elemento para la animación
+                    const animEl = document.createElement('div');
+                    animEl.className = 'floating-love';
+                    animEl.innerHTML = 'te iubesc'; // Texto inicial
+
+                    // 3. Posicionamos el elemento donde se hizo clic
+                    // Usamos e.clientX y e.clientY para la posición del cursor
+                    animEl.style.left = `${e.clientX}px`;
+                    animEl.style.top = `${e.clientY - 15}px`; // Un poco por encima del cursor
+
+                    // 4. Añadimos el elemento al cuerpo
+                    document.body.appendChild(animEl);
+
+                    // 5. A mitad de la animación (750ms), cambiamos el texto por el SVG
+                    setTimeout(() => {
+                        animEl.innerHTML = mastiffSVG;
+                    }, 750); // 750ms es la mitad de 1.5s (duración de la animación)
+
+                    // 6. Eliminamos el elemento después de que termine la animación
+                    setTimeout(() => {
+                        if (animEl) {
+                            animEl.remove();
+                        }
+                    }, 1500); // 1.5s = 1500ms
+
+                    // --- FIN DE LA NUEVA ANIMACIÓN ---
+                }
+            });
+
+
+            // --- 4. Formulario de Comentarios ---
+            const commentForm = document.getElementById('comment-form');
+            const commentInput = document.getElementById('comment-input');
+            const commentList = document.getElementById('comment-list');
+
+            commentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const commentText = commentInput.value.trim();
+
+                if (commentText) {
+                    const commentElement = document.createElement('div');
+                    commentElement.className = "p-4 rounded-lg bg-black/20 border border-white/10 animate-fade-in";
+
+                    const textElement = document.createElement('p');
+                    textElement.className = "text-gray-300 italic";
+                    textElement.textContent = `"${commentText}"`;
+
+                    const authorElement = document.createElement('span');
+                    authorElement.className = "text-xs text-blue-300 mt-2 block";
+                    authorElement.textContent = "- Miriam";
+
+                    commentElement.appendChild(textElement);
+                    commentElement.appendChild(authorElement);
+
+                    // Añadir al principio de la lista
+                    commentList.prepend(commentElement);
+
+                    commentInput.value = ''; // Limpiar el campo
+                }
+            });
+
+            // Animación simple de fade-in para nuevos comentarios
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes fade-in {
+                    from { opacity: 0; transform: translateY(-10px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+                .animate-fade-in {
+                    animation: fade-in 0.5s ease-out;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
